@@ -1,0 +1,15 @@
+{
+  "name": "IELTS 每日單字",
+  "short_name": "IELTS單字",
+  "description": "雅思 General Training 高頻單字 Flashcard 練習",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#2b6cb0",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

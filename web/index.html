@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b6cb0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="IELTS 單字">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+<title>IELTS 每日單字</title>
+</head>
+<body>
+<div id="app">
+
+  <header class="topbar">
+    <div class="brand">IELTS<span>每日單字</span></div>
+    <button id="settingsBtn" class="icon-btn" aria-label="設定">⚙️</button>
+  </header>
+
+  <main id="view-home" class="view active">
+    <section class="stats-card">
+      <div class="stat">
+        <div class="stat-num" id="streakNum">0</div>
+        <div class="stat-label">連續天數</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="dueNum">0</div>
+        <div class="stat-label">今日待複習</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="masteredNum">0</div>
+        <div class="stat-label">已掌握單字</div>
+      </div>
+    </section>
+
+    <button id="startStudyBtn" class="primary-btn">開始今日學習</button>
+
+    <h2 class="section-title">依主題瀏覽</h2>
+    <div id="topicGrid" class="topic-grid"></div>
+  </main>
+
+  <main id="view-study" class="view">
+    <div class="study-topbar">
+      <button id="exitStudyBtn" class="icon-btn">✕</button>
+      <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+      <div id="progressText" class="progress-text">0/0</div>
+    </div>
+
+    <div class="card-stage">
+      <div id="flashcard" class="flashcard">
+        <div class="card-face card-front">
+          <div class="card-topic" id="cardTopic"></div>
+          <div class="card-word" id="cardWord"></div>
+          <div class="card-pos" id="cardPos"></div>
+          <div class="tap-hint">點卡片看解釋</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="card-zh" id="cardZh"></div>
+          <div class="card-example" id="cardExample"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="study-actions">
+      <button id="dontKnowBtn" class="action-btn dont-know">😵 不熟,再複習</button>
+      <button id="knowBtn" class="action-btn know">✅ 我認識</button>
+    </div>
+  </main>
+
+  <main id="view-topic" class="view">
+    <div class="study-topbar">
+      <button id="backFromTopicBtn" class="icon-btn">←</button>
+      <div id="topicTitle" class="topic-title-text"></div>
+      <button id="studyTopicBtn" class="icon-btn">▶️</button>
+    </div>
+    <div id="topicWordList" class="word-list"></div>
+  </main>
+
+  <div id="sessionDone" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-emoji">🎉</div>
+      <h3>今天的單字學完了!</h3>
+      <p id="sessionSummary"></p>
+      <button id="closeSummaryBtn" class="primary-btn">回首頁</button>
+    </div>
+  </div>
+
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal-card settings-card">
+      <h3>設定</h3>
+
+      <div class="setting-row">
+        <label for="dailyGoal">每日新單字數量</label>
+        <select id="dailyGoal">
+          <option value="10">10</option>
+          <option value="20" selected>20</option>
+          <option value="30">30</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <label for="reminderTime">每日提醒時間</label>
+        <input type="time" id="reminderTime" value="20:00">
+      </div>
+
+      <div class="setting-row">
+        <button id="enableNotifBtn" class="secondary-btn">開啟每日提醒通知</button>
+        <p class="hint" id="notifStatus"></p>
+      </div>
+
+      <div class="setting-row">
+        <button id="resetProgressBtn" class="danger-btn">重置學習進度</button>
+      </div>
+
+      <p class="hint">
+        提醒小提醒:由於 iPhone Safari 網頁版的限制,精準的「每日定時背景推播」需要原生 App 才能穩定運作。
+        這個網頁版會在你開啟 App 時偵測「今天還沒學」並立刻提醒你;若想要每天固定時間準時跳通知,建議之後改用原生 iOS App 版本。
+      </p>
+
+      <button id="closeSettingsBtn" class="primary-btn">關閉</button>
+    </div>
+  </div>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
